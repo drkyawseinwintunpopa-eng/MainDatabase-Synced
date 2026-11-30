@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="my" data-theme="light" data-lang="dual">
+<html lang="my" data-theme="light" data-lang="my">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
@@ -16,8 +16,10 @@
           document.documentElement.setAttribute('data-theme', 'dark');
         }
         var l = localStorage.getItem('popa_portal_lang');
-        if (l === 'my' || l === 'en' || l === 'dual') {
+        if (l === 'my' || l === 'en') {
           document.documentElement.setAttribute('data-lang', l);
+        } else {
+          document.documentElement.setAttribute('data-lang', 'my');
         }
       } catch (_) {}
     })();
@@ -75,7 +77,7 @@
       --shadow-hover: 0 26px 52px -10px rgba(0, 0, 0, 0.68);
     }
 
-    /* Dual-Language Visibility Engine (Default: Dual MY + EN) */
+    /* Language Tab Visibility Engine (Burmese [Default] / English) */
     [data-lang="my"] .lang-en,
     [data-lang="my"] .lang-sep {
       display: none !important;
@@ -83,6 +85,40 @@
     [data-lang="en"] .lang-my,
     [data-lang="en"] .lang-sep {
       display: none !important;
+    }
+
+    /* Ensure English tab renders with full primary hierarchy */
+    [data-lang="en"] .brand-name .lang-en {
+      color: var(--text-primary);
+    }
+    [data-lang="en"] .hero-en-title {
+      font-size: clamp(1.35rem, 2.2vw, 2.6rem);
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.28;
+      margin-bottom: 0.7rem;
+    }
+    [data-lang="en"] .section-heading .lang-en {
+      color: #ffffff;
+      font-weight: 700;
+    }
+    [data-lang="en"] .quick-link-en {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    [data-lang="en"] .card-primary-link .title-en {
+      font-size: 1em;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    [data-lang="en"] .card-desc-en {
+      font-size: 1.3rem;
+      color: var(--text-secondary);
+      line-height: 1.72;
+    }
+    [data-lang="en"] .tag .lang-en {
+      color: var(--text-secondary);
     }
 
     * {
@@ -300,9 +336,9 @@
     .hero {
       position: relative;
       width: 100%;
-      min-height: 540px;
+      min-height: 560px;
       color: #ffffff;
-      padding: 3.6rem var(--page-gutter) 7.6rem;
+      padding: 3.4rem var(--page-gutter) 10.2rem;
       overflow: hidden;
       background-color: #052e22;
       background-image:
@@ -342,8 +378,8 @@
     }
 
     .hero-copy {
-      max-width: 1180px;
-      flex: 1 1 680px;
+      max-width: 1200px;
+      flex: 1 1 600px;
       min-width: 0;
     }
 
@@ -367,22 +403,23 @@
     }
 
     .hero h1 {
-      font-size: clamp(1.5rem, 2.45vw, 2.75rem);
+      font-size: clamp(1.22rem, 2.05vw, 2.55rem);
       font-weight: 700;
-      line-height: 1.32;
+      line-height: 1.3;
       margin-bottom: 0.55rem;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
       white-space: nowrap;
       text-shadow: 0 3px 16px rgba(0, 0, 0, 0.58);
     }
 
     .hero-en-title {
       font-family: "Inter", sans-serif;
-      font-size: clamp(1.42rem, 2.15vw, 1.98rem);
+      font-size: clamp(1.1rem, 1.5vw, 1.85rem);
       font-weight: 600;
       color: #d1fae5;
       letter-spacing: -0.005em;
       margin-bottom: 1.05rem;
+      white-space: nowrap;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
     }
 
@@ -566,7 +603,7 @@
 
     .developer-name {
       font-family: "Inter", sans-serif;
-      font-size: 1.28rem;
+      font-size: clamp(1.05rem, 1.15vw, 1.28rem);
       font-weight: 700;
       color: #ffffff;
       letter-spacing: -0.005em;
@@ -607,7 +644,7 @@
       flex: 1;
       width: 100%;
       max-width: none;
-      margin: -4.4rem auto 3rem;
+      margin: -7.2rem auto 3rem;
       padding: 0 var(--page-gutter);
       position: relative;
       z-index: 10;
@@ -615,19 +652,25 @@
 
     .section-bar {
       display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-bottom: 1.55rem;
+      padding: 0 0.2rem;
+    }
+
+    .section-bar-top {
+      display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 0.9rem;
-      margin-bottom: 1.4rem;
-      padding: 0 0.25rem;
+      gap: 0.75rem 1.25rem;
     }
 
     .section-heading {
       font-size: 1.38rem;
       font-weight: 700;
       color: #ffffff;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.68);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.72);
       display: inline-flex;
       align-items: center;
       flex-wrap: wrap;
@@ -649,31 +692,159 @@
       color: #fde68a;
     }
 
-    .shortcut-bar {
+    .quick-hint {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      font-size: 1.12rem;
+      font-size: 1.02rem;
       font-weight: 600;
-      color: rgba(245, 252, 248, 0.96);
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.62);
+      color: rgba(245, 252, 248, 0.95);
+      background: rgba(4, 24, 18, 0.62);
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      padding: 0.32rem 0.9rem;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Interactive Quick Access Strip: Section Name + Quick Number Together */
+    .quick-access-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+      width: 100%;
+    }
+
+    .quick-link {
+      --q-accent: var(--m-main);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.68rem 1rem;
+      border-radius: 14px;
+      background: rgba(6, 28, 21, 0.80);
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      border-left: 4px solid var(--q-accent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #ffffff;
+      text-decoration: none;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.26);
+      transition: transform var(--ease), background-color var(--ease), border-color var(--ease), box-shadow var(--ease);
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .quick-link[data-accent="main"]  { --q-accent: #10b981; }
+    .quick-link[data-accent="admin"] { --q-accent: #3b82f6; }
+    .quick-link[data-accent="ops"]   { --q-accent: #14b8a6; }
+    .quick-link[data-accent="fin"]   { --q-accent: #a78bfa; }
+
+    .quick-link:hover,
+    .quick-link:focus-visible,
+    .quick-link.is-triggered {
+      transform: translateY(-3px);
+      background: rgba(8, 38, 29, 0.94);
+      border-color: var(--q-accent);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42), 0 0 0 2px rgba(251, 191, 36, 0.35);
+      outline: none;
     }
 
     .kbd {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      min-width: 38px;
+      height: 38px;
+      padding: 0 10px;
+      border-radius: 10px;
+      background: var(--q-accent);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      font-family: "Inter", monospace;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+    }
+
+    .quick-link-label {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.3;
+    }
+
+    .quick-link-my {
+      font-size: 1.14rem;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .quick-link-en {
+      font-family: "Inter", sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #d1fae5;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-key-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       min-width: 34px;
       height: 34px;
       padding: 0 9px;
-      border-radius: 8px;
-      background: rgba(4, 24, 18, 0.68);
-      border: 1px solid rgba(255, 255, 255, 0.36);
-      backdrop-filter: blur(6px);
+      border-radius: 9px;
+      background: var(--card-accent);
+      color: #ffffff;
       font-family: "Inter", monospace;
       font-size: 1.05rem;
-      font-weight: 700;
-      color: #fde68a;
+      font-weight: 800;
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
+      vertical-align: middle;
+    }
+
+    /* Cute Clipart Icons Next to Section Names */
+    .section-clipart {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.24));
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .section-clipart svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .quick-link:hover .section-clipart,
+    .quick-link:focus-visible .section-clipart,
+    .quick-link.is-triggered .section-clipart {
+      transform: scale(1.14) rotate(-5deg);
+    }
+
+    .card-title .section-clipart {
+      width: 36px;
+      height: 36px;
+      filter: drop-shadow(0 2px 5px rgba(4, 47, 36, 0.16));
+    }
+
+    .module-card:hover .card-title .section-clipart {
+      transform: scale(1.12) rotate(5deg);
     }
 
     .portal-grid {
@@ -805,8 +976,8 @@
       text-decoration: none;
       display: inline-flex;
       flex-wrap: wrap;
-      align-items: baseline;
-      gap: 0.4rem 0.65rem;
+      align-items: center;
+      gap: 0.45rem 0.65rem;
     }
 
     .card-primary-link .title-en {
@@ -1149,6 +1320,12 @@
     }
 
     /* Responsive Breakpoints */
+    @media (max-width: 1180px) {
+      .quick-access-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 1120px) {
       .portal-grid {
         grid-template-columns: 1fr;
@@ -1157,8 +1334,8 @@
         display: none;
       }
       .hero {
-        min-height: 460px;
-        padding: 2.8rem var(--page-gutter) 6.4rem;
+        min-height: 500px;
+        padding: 2.8rem var(--page-gutter) 9.8rem;
         background-position: 62% 36%;
         background-image:
           linear-gradient(
@@ -1169,18 +1346,19 @@
           ),
           var(--hero-photo);
       }
-      .shortcut-bar {
-        display: none;
-      }
       .hero-aside {
         align-items: flex-start;
         width: 100%;
       }
     }
 
-    @media (max-width: 760px) {
-      .hero h1 {
+    @media (max-width: 640px) {
+      .hero h1,
+      .hero-en-title {
         white-space: normal;
+      }
+      .quick-access-bar {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -1240,11 +1418,10 @@
           <span id="clockText">System Ready</span>
         </div>
 
-        <!-- Dual / Burmese / English Language Switcher -->
-        <div class="lang-switch" role="group" aria-label="Language Display Mode">
-          <button type="button" class="lang-btn is-active" data-set-lang="dual" title="မြန်မာ + English နှစ်ဘာသာဖြင့် ကြည့်ရန်">မြန်မာ / EN</button>
-          <button type="button" class="lang-btn" data-set-lang="my" title="မြန်မာဘာသာဖြင့်သာ ကြည့်ရန်">မြန်မာ</button>
-          <button type="button" class="lang-btn" data-set-lang="en" title="English Only">EN</button>
+        <!-- Burmese / English Language Tabs -->
+        <div class="lang-switch" role="tablist" aria-label="Language Display Mode">
+          <button type="button" class="lang-btn is-active" role="tab" aria-selected="true" data-set-lang="my" title="မြန်မာဘာသာဖြင့် ကြည့်ရန် (Burmese)">မြန်မာ</button>
+          <button type="button" class="lang-btn" role="tab" aria-selected="false" data-set-lang="en" title="View in English">English</button>
         </div>
 
         <!-- Light / Dark Theme Toggle -->
@@ -1336,20 +1513,154 @@
   <!-- Full-Width Main Portal Grid -->
   <main>
     <div class="section-bar">
-      <div class="section-heading">
-        <span class="lang-my">အသုံးပြုလိုသည့် ဌာနစိတ် / စနစ်ကို ရွေးချယ်ဖွင့်လှစ်ပါ</span>
-        <span class="lang-sep">&bull;</span>
-        <span class="lang-en">Select a Division or System Module to Launch</span>
+      <div class="section-bar-top">
+        <div class="section-heading">
+          <span class="lang-my">အသုံးပြုလိုသည့် ဌာနစိတ် / စနစ်ကို ရွေးချယ်ဖွင့်လှစ်ပါ</span>
+          <span class="lang-sep">&bull;</span>
+          <span class="lang-en">Select a Division or System Module to Launch</span>
+        </div>
+        <div class="quick-hint">
+          <span class="lang-my">နှိပ်၍ သို့မဟုတ် 1–4 (၁–၄) ရိုက်၍ အမြန်ဖွင့်ပါ</span>
+          <span class="lang-sep">&bull;</span>
+          <span class="lang-en">Click or Type 1–4 to Open</span>
+        </div>
       </div>
-      <div class="shortcut-bar">
-        <span class="lang-my">အမြန်ဖွင့်ရန် ခလုတ်များ</span>
-        <span class="lang-sep">/</span>
-        <span class="lang-en">Quick Keys</span>:
-        <span class="kbd">1</span>
-        <span class="kbd">2</span>
-        <span class="kbd">3</span>
-        <span class="kbd">4</span>
-      </div>
+
+      <nav class="quick-access-bar" aria-label="Quick Section Access">
+        <a href="01_Main.html" class="quick-link" data-accent="main" data-quick-key="1" data-track="01_Main.html" title="1 နှိပ်၍ သို့မဟုတ် ကလစ်နှိပ်၍ ဖွင့်ရန် (Press 1 or Click)">
+          <span class="kbd" aria-hidden="true">1</span>
+          <span class="section-clipart" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="20" r="18.5" fill="#DCFCE7" stroke="#34D399" stroke-width="1.5"/>
+              <!-- Cute Golden Sun -->
+              <circle cx="29.5" cy="11.5" r="4" fill="#FBBF24"/>
+              <circle cx="29.5" cy="11.5" r="5.6" stroke="#FDE68A" stroke-width="1.3" stroke-dasharray="2 2.4" stroke-linecap="round"/>
+              <!-- Little Sprout on Peak -->
+              <path d="M18.5 11.5C15.5 10.5 14.5 7.5 17 6.5C19 6 20 8.5 19.5 11.5" fill="#4ADE80" stroke="#059669" stroke-width="1"/>
+              <path d="M19.5 11.5C22.2 10 23.8 7.5 21.6 6.2C19.8 5.4 19 8.2 19.5 11.5" fill="#22C55E" stroke="#059669" stroke-width="1"/>
+              <!-- Cute Rounded Mountain -->
+              <path d="M6.5 30.5L16.2 13.5C17.8 10.7 21.2 10.7 22.8 13.5L32.5 30.5C33.3 31.9 32.3 33.5 30.7 33.5H8.3C6.7 33.5 5.7 31.9 6.5 30.5Z" fill="#10B981" stroke="#047857" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M19.5 11.4C20.9 11.4 22.1 12.2 22.8 13.5L32.5 30.5C33.3 31.9 32.3 33.5 30.7 33.5H20.5L19.5 11.4Z" fill="#059669" opacity="0.28"/>
+              <!-- Cute Kawaii Face -->
+              <circle cx="15.8" cy="24.5" r="1.7" fill="#064E3B"/>
+              <circle cx="23.2" cy="24.5" r="1.7" fill="#064E3B"/>
+              <circle cx="15.3" cy="23.9" r="0.6" fill="#FFFFFF"/>
+              <circle cx="22.7" cy="23.9" r="0.6" fill="#FFFFFF"/>
+              <ellipse cx="13.2" cy="26.8" rx="2" ry="1.15" fill="#FDA4AF" opacity="0.9"/>
+              <ellipse cx="25.8" cy="26.8" rx="2" ry="1.15" fill="#FDA4AF" opacity="0.9"/>
+              <path d="M17.8 26.6C18.6 27.8 20.4 27.8 21.2 26.6" stroke="#064E3B" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="quick-link-label">
+            <span class="quick-link-my lang-my">ပင်မ ဒေတာဘေ့စ်စနစ်</span>
+            <span class="quick-link-en lang-en">Main Executive Hub</span>
+          </span>
+        </a>
+
+        <a href="02_Admin.html" class="quick-link" data-accent="admin" data-quick-key="2" data-track="02_Admin.html" title="2 နှိပ်၍ သို့မဟုတ် ကလစ်နှိပ်၍ ဖွင့်ရန် (Press 2 or Click)">
+          <span class="kbd" aria-hidden="true">2</span>
+          <span class="section-clipart" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="20" r="18.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.5"/>
+              <!-- Cute Clipboard -->
+              <rect x="9.5" y="10.5" width="19" height="23" rx="4" fill="#3B82F6" stroke="#1D4ED8" stroke-width="1.3"/>
+              <rect x="11.8" y="13.2" width="14.4" height="17.8" rx="2.3" fill="#FFFFFF"/>
+              <!-- Golden Clip -->
+              <rect x="14.5" y="7.8" width="9" height="4.8" rx="2.2" fill="#FBBF24" stroke="#B45309" stroke-width="1.2"/>
+              <circle cx="19" cy="10.2" r="1" fill="#FEF3C7"/>
+              <!-- Cute Kawaii Face on Paper -->
+              <circle cx="16.2" cy="20.8" r="1.5" fill="#1E3A8A"/>
+              <circle cx="21.8" cy="20.8" r="1.5" fill="#1E3A8A"/>
+              <circle cx="15.8" cy="20.3" r="0.55" fill="#FFFFFF"/>
+              <circle cx="21.4" cy="20.3" r="0.55" fill="#FFFFFF"/>
+              <ellipse cx="14.2" cy="23.1" rx="1.6" ry="0.95" fill="#FDA4AF"/>
+              <ellipse cx="23.8" cy="23.1" rx="1.6" ry="0.95" fill="#FDA4AF"/>
+              <path d="M17.6 23.1C18.3 24.2 19.7 24.2 20.4 23.1" stroke="#1E3A8A" stroke-width="1.3" stroke-linecap="round"/>
+              <!-- Cute Checklines -->
+              <line x1="14.5" y1="27.2" x2="23.5" y2="27.2" stroke="#93C5FD" stroke-width="1.6" stroke-linecap="round"/>
+              <!-- Tiny Cute Pencil -->
+              <g transform="translate(26.5 21.5) rotate(28)">
+                <rect x="0" y="0" width="4.4" height="9.5" rx="1.2" fill="#FBBF24" stroke="#B45309" stroke-width="1"/>
+                <rect x="0" y="-2.2" width="4.4" height="2.8" rx="1" fill="#FB7185" stroke="#BE123C" stroke-width="0.9"/>
+                <path d="M0.3 9.5L2.2 13L4.1 9.5H0.3Z" fill="#FDE68A" stroke="#B45309" stroke-width="0.9" stroke-linejoin="round"/>
+                <circle cx="2.2" cy="12.2" r="0.7" fill="#1E293B"/>
+              </g>
+            </svg>
+          </span>
+          <span class="quick-link-label">
+            <span class="quick-link-my lang-my">စီမံဌာနစိတ်</span>
+            <span class="quick-link-en lang-en">Administration Section</span>
+          </span>
+        </a>
+
+        <a href="03_Operations.html" class="quick-link" data-accent="ops" data-quick-key="3" data-track="03_Operations.html" title="3 နှိပ်၍ သို့မဟုတ် ကလစ်နှိပ်၍ ဖွင့်ရန် (Press 3 or Click)">
+          <span class="kbd" aria-hidden="true">3</span>
+          <span class="section-clipart" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="20" r="18.5" fill="#CCFBF1" stroke="#2DD4BF" stroke-width="1.5"/>
+              <!-- Cute Folded Trail Map -->
+              <path d="M7.5 18.5L14.5 16L22.5 18.5L31.5 15.8V29.8L22.5 32.5L14.5 30L7.5 32.5V18.5Z" fill="#99F6E4" stroke="#0F766E" stroke-width="1.3" stroke-linejoin="round"/>
+              <path d="M14.5 16V30" stroke="#0F766E" stroke-width="1.1" opacity="0.5"/>
+              <path d="M22.5 18.5V32.5" stroke="#0F766E" stroke-width="1.1" opacity="0.5"/>
+              <path d="M10.5 26.8C13.5 24 16.5 27.5 19.5 25.5" stroke="#0D9488" stroke-width="1.4" stroke-dasharray="2 2" stroke-linecap="round"/>
+              <!-- Tiny Pine Tree -->
+              <path d="M11.2 21.8L8.4 26.2H14L11.2 21.8Z" fill="#10B981" stroke="#065F46" stroke-width="0.9" stroke-linejoin="round"/>
+              <!-- Cute Smiling Map Pin -->
+              <path d="M25.5 7.5C21.2 7.5 17.8 10.9 17.8 15.1C17.8 19.8 25.5 27.5 25.5 27.5C25.5 27.5 33.2 19.8 33.2 15.1C33.2 10.9 29.8 7.5 25.5 7.5Z" fill="#FB7185" stroke="#BE123C" stroke-width="1.3" stroke-linejoin="round"/>
+              <circle cx="25.5" cy="15.2" r="5.3" fill="#FFF1F2"/>
+              <!-- Cute Pin Face -->
+              <circle cx="23.6" cy="14.6" r="1.15" fill="#881337"/>
+              <circle cx="27.4" cy="14.6" r="1.15" fill="#881337"/>
+              <circle cx="23.3" cy="14.2" r="0.4" fill="#FFFFFF"/>
+              <circle cx="27.1" cy="14.2" r="0.4" fill="#FFFFFF"/>
+              <ellipse cx="22.1" cy="16.2" rx="1.1" ry="0.65" fill="#FDA4AF"/>
+              <ellipse cx="28.9" cy="16.2" rx="1.1" ry="0.65" fill="#FDA4AF"/>
+              <path d="M24.4 16.4C25 17.3 26 17.3 26.6 16.4" stroke="#881337" stroke-width="1.1" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="quick-link-label">
+            <span class="quick-link-my lang-my">လုပ်ငန်းဌာနစိတ်</span>
+            <span class="quick-link-en lang-en">Operations &amp; GIS</span>
+          </span>
+        </a>
+
+        <a href="04_Finance.html" class="quick-link" data-accent="fin" data-quick-key="4" data-track="04_Finance.html" title="4 နှိပ်၍ သို့မဟုတ် ကလစ်နှိပ်၍ ဖွင့်ရန် (Press 4 or Click)">
+          <span class="kbd" aria-hidden="true">4</span>
+          <span class="section-clipart" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="20" r="18.5" fill="#EDE9FE" stroke="#A78BFA" stroke-width="1.5"/>
+              <!-- Shiny Gold Coin Dropping In -->
+              <circle cx="20" cy="10.2" r="4.5" fill="#FBBF24" stroke="#B45309" stroke-width="1.2"/>
+              <circle cx="20" cy="10.2" r="2.7" stroke="#FEF3C7" stroke-width="0.9"/>
+              <path d="M31.5 9.5L32.2 11.2L33.9 11.9L32.2 12.6L31.5 14.3L30.8 12.6L29.1 11.9L30.8 11.2L31.5 9.5Z" fill="#F59E0B"/>
+              <!-- Cute Piggy Bank Ears -->
+              <path d="M12.2 16.5L10.5 12.2C10.3 11.6 11 11.1 11.5 11.4L15.8 14" fill="#C4B5FD" stroke="#6D28D9" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M27.8 16.5L29.5 12.2C29.7 11.6 29 11.1 28.5 11.4L24.2 14" fill="#C4B5FD" stroke="#6D28D9" stroke-width="1.2" stroke-linejoin="round"/>
+              <!-- Cute Piggy Feet -->
+              <rect x="12.5" y="29" width="4" height="4.2" rx="1.6" fill="#A78BFA" stroke="#6D28D9" stroke-width="1.1"/>
+              <rect x="23.5" y="29" width="4" height="4.2" rx="1.6" fill="#A78BFA" stroke="#6D28D9" stroke-width="1.1"/>
+              <!-- Cute Piggy Body -->
+              <ellipse cx="20" cy="22.8" rx="11.2" ry="8.6" fill="#C4B5FD" stroke="#6D28D9" stroke-width="1.3"/>
+              <!-- Coin Slot -->
+              <rect x="17.2" y="15.8" width="5.6" height="1.7" rx="0.85" fill="#5B21B6"/>
+              <!-- Cute Kawaii Eyes & Snout -->
+              <circle cx="15.2" cy="21.5" r="1.45" fill="#3B0764"/>
+              <circle cx="24.8" cy="21.5" r="1.45" fill="#3B0764"/>
+              <circle cx="14.8" cy="21" r="0.5" fill="#FFFFFF"/>
+              <circle cx="24.4" cy="21" r="0.5" fill="#FFFFFF"/>
+              <ellipse cx="12.8" cy="24" rx="1.6" ry="0.95" fill="#F9A8D4"/>
+              <ellipse cx="27.2" cy="24" rx="1.6" ry="0.95" fill="#F9A8D4"/>
+              <ellipse cx="20" cy="24.4" rx="3.4" ry="2.3" fill="#FBCFE8" stroke="#9D174D" stroke-width="1"/>
+              <circle cx="18.8" cy="24.4" r="0.65" fill="#9D174D"/>
+              <circle cx="21.2" cy="24.4" r="0.65" fill="#9D174D"/>
+            </svg>
+          </span>
+          <span class="quick-link-label">
+            <span class="quick-link-my lang-my">ငွေစာရင်းဌာနစိတ်</span>
+            <span class="quick-link-en lang-en">Finance &amp; Accounts</span>
+          </span>
+        </a>
+      </nav>
     </div>
 
     <div class="portal-grid">
@@ -1379,6 +1690,29 @@
           <div class="module-kicker">Module 01 &bull; Executive Supervision Hub</div>
           <h2 class="card-title">
             <a href="01_Main.html" class="card-primary-link" data-track="01_Main.html">
+              <span class="card-key-badge" title="Quick Key: 1">1</span>
+              <span class="section-clipart" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="20" r="18.5" fill="#DCFCE7" stroke="#34D399" stroke-width="1.5"/>
+              <!-- Cute Golden Sun -->
+              <circle cx="29.5" cy="11.5" r="4" fill="#FBBF24"/>
+              <circle cx="29.5" cy="11.5" r="5.6" stroke="#FDE68A" stroke-width="1.3" stroke-dasharray="2 2.4" stroke-linecap="round"/>
+              <!-- Little Sprout on Peak -->
+              <path d="M18.5 11.5C15.5 10.5 14.5 7.5 17 6.5C19 6 20 8.5 19.5 11.5" fill="#4ADE80" stroke="#059669" stroke-width="1"/>
+              <path d="M19.5 11.5C22.2 10 23.8 7.5 21.6 6.2C19.8 5.4 19 8.2 19.5 11.5" fill="#22C55E" stroke="#059669" stroke-width="1"/>
+              <!-- Cute Rounded Mountain -->
+              <path d="M6.5 30.5L16.2 13.5C17.8 10.7 21.2 10.7 22.8 13.5L32.5 30.5C33.3 31.9 32.3 33.5 30.7 33.5H8.3C6.7 33.5 5.7 31.9 6.5 30.5Z" fill="#10B981" stroke="#047857" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M19.5 11.4C20.9 11.4 22.1 12.2 22.8 13.5L32.5 30.5C33.3 31.9 32.3 33.5 30.7 33.5H20.5L19.5 11.4Z" fill="#059669" opacity="0.28"/>
+              <!-- Cute Kawaii Face -->
+              <circle cx="15.8" cy="24.5" r="1.7" fill="#064E3B"/>
+              <circle cx="23.2" cy="24.5" r="1.7" fill="#064E3B"/>
+              <circle cx="15.3" cy="23.9" r="0.6" fill="#FFFFFF"/>
+              <circle cx="22.7" cy="23.9" r="0.6" fill="#FFFFFF"/>
+              <ellipse cx="13.2" cy="26.8" rx="2" ry="1.15" fill="#FDA4AF" opacity="0.9"/>
+              <ellipse cx="25.8" cy="26.8" rx="2" ry="1.15" fill="#FDA4AF" opacity="0.9"/>
+              <path d="M17.8 26.6C18.6 27.8 20.4 27.8 21.2 26.6" stroke="#064E3B" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </span>
               <span class="lang-my">ပင်မ ဒေတာဘေ့စ်စနစ်</span>
               <span class="lang-sep">&bull;</span>
               <span class="title-en lang-en">Main Executive Hub</span>
@@ -1445,6 +1779,35 @@
           <div class="module-kicker">Module 02 &bull; Administration &amp; Dispatch</div>
           <h2 class="card-title">
             <a href="02_Admin.html" class="card-primary-link" data-track="02_Admin.html">
+              <span class="card-key-badge" title="Quick Key: 2">2</span>
+              <span class="section-clipart" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="20" r="18.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.5"/>
+              <!-- Cute Clipboard -->
+              <rect x="9.5" y="10.5" width="19" height="23" rx="4" fill="#3B82F6" stroke="#1D4ED8" stroke-width="1.3"/>
+              <rect x="11.8" y="13.2" width="14.4" height="17.8" rx="2.3" fill="#FFFFFF"/>
+              <!-- Golden Clip -->
+              <rect x="14.5" y="7.8" width="9" height="4.8" rx="2.2" fill="#FBBF24" stroke="#B45309" stroke-width="1.2"/>
+              <circle cx="19" cy="10.2" r="1" fill="#FEF3C7"/>
+              <!-- Cute Kawaii Face on Paper -->
+              <circle cx="16.2" cy="20.8" r="1.5" fill="#1E3A8A"/>
+              <circle cx="21.8" cy="20.8" r="1.5" fill="#1E3A8A"/>
+              <circle cx="15.8" cy="20.3" r="0.55" fill="#FFFFFF"/>
+              <circle cx="21.4" cy="20.3" r="0.55" fill="#FFFFFF"/>
+              <ellipse cx="14.2" cy="23.1" rx="1.6" ry="0.95" fill="#FDA4AF"/>
+              <ellipse cx="23.8" cy="23.1" rx="1.6" ry="0.95" fill="#FDA4AF"/>
+              <path d="M17.6 23.1C18.3 24.2 19.7 24.2 20.4 23.1" stroke="#1E3A8A" stroke-width="1.3" stroke-linecap="round"/>
+              <!-- Cute Checklines -->
+              <line x1="14.5" y1="27.2" x2="23.5" y2="27.2" stroke="#93C5FD" stroke-width="1.6" stroke-linecap="round"/>
+              <!-- Tiny Cute Pencil -->
+              <g transform="translate(26.5 21.5) rotate(28)">
+                <rect x="0" y="0" width="4.4" height="9.5" rx="1.2" fill="#FBBF24" stroke="#B45309" stroke-width="1"/>
+                <rect x="0" y="-2.2" width="4.4" height="2.8" rx="1" fill="#FB7185" stroke="#BE123C" stroke-width="0.9"/>
+                <path d="M0.3 9.5L2.2 13L4.1 9.5H0.3Z" fill="#FDE68A" stroke="#B45309" stroke-width="0.9" stroke-linejoin="round"/>
+                <circle cx="2.2" cy="12.2" r="0.7" fill="#1E293B"/>
+              </g>
+            </svg>
+          </span>
               <span class="lang-my">စီမံဌာနစိတ်</span>
               <span class="lang-sep">&bull;</span>
               <span class="title-en lang-en">Administration Section</span>
@@ -1510,6 +1873,30 @@
           <div class="module-kicker">Module 03 &bull; Field Operations &amp; GIS</div>
           <h2 class="card-title">
             <a href="03_Operations.html" class="card-primary-link" data-track="03_Operations.html">
+              <span class="card-key-badge" title="Quick Key: 3">3</span>
+              <span class="section-clipart" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="20" r="18.5" fill="#CCFBF1" stroke="#2DD4BF" stroke-width="1.5"/>
+              <!-- Cute Folded Trail Map -->
+              <path d="M7.5 18.5L14.5 16L22.5 18.5L31.5 15.8V29.8L22.5 32.5L14.5 30L7.5 32.5V18.5Z" fill="#99F6E4" stroke="#0F766E" stroke-width="1.3" stroke-linejoin="round"/>
+              <path d="M14.5 16V30" stroke="#0F766E" stroke-width="1.1" opacity="0.5"/>
+              <path d="M22.5 18.5V32.5" stroke="#0F766E" stroke-width="1.1" opacity="0.5"/>
+              <path d="M10.5 26.8C13.5 24 16.5 27.5 19.5 25.5" stroke="#0D9488" stroke-width="1.4" stroke-dasharray="2 2" stroke-linecap="round"/>
+              <!-- Tiny Pine Tree -->
+              <path d="M11.2 21.8L8.4 26.2H14L11.2 21.8Z" fill="#10B981" stroke="#065F46" stroke-width="0.9" stroke-linejoin="round"/>
+              <!-- Cute Smiling Map Pin -->
+              <path d="M25.5 7.5C21.2 7.5 17.8 10.9 17.8 15.1C17.8 19.8 25.5 27.5 25.5 27.5C25.5 27.5 33.2 19.8 33.2 15.1C33.2 10.9 29.8 7.5 25.5 7.5Z" fill="#FB7185" stroke="#BE123C" stroke-width="1.3" stroke-linejoin="round"/>
+              <circle cx="25.5" cy="15.2" r="5.3" fill="#FFF1F2"/>
+              <!-- Cute Pin Face -->
+              <circle cx="23.6" cy="14.6" r="1.15" fill="#881337"/>
+              <circle cx="27.4" cy="14.6" r="1.15" fill="#881337"/>
+              <circle cx="23.3" cy="14.2" r="0.4" fill="#FFFFFF"/>
+              <circle cx="27.1" cy="14.2" r="0.4" fill="#FFFFFF"/>
+              <ellipse cx="22.1" cy="16.2" rx="1.1" ry="0.65" fill="#FDA4AF"/>
+              <ellipse cx="28.9" cy="16.2" rx="1.1" ry="0.65" fill="#FDA4AF"/>
+              <path d="M24.4 16.4C25 17.3 26 17.3 26.6 16.4" stroke="#881337" stroke-width="1.1" stroke-linecap="round"/>
+            </svg>
+          </span>
               <span class="lang-my">လုပ်ငန်းဌာနစိတ်</span>
               <span class="lang-sep">&bull;</span>
               <span class="title-en lang-en">Operations &amp; GIS Section</span>
@@ -1574,6 +1961,36 @@
           <div class="module-kicker">Module 04 &bull; Finance &amp; Accounts</div>
           <h2 class="card-title">
             <a href="04_Finance.html" class="card-primary-link" data-track="04_Finance.html">
+              <span class="card-key-badge" title="Quick Key: 4">4</span>
+              <span class="section-clipart" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="20" r="18.5" fill="#EDE9FE" stroke="#A78BFA" stroke-width="1.5"/>
+              <!-- Shiny Gold Coin Dropping In -->
+              <circle cx="20" cy="10.2" r="4.5" fill="#FBBF24" stroke="#B45309" stroke-width="1.2"/>
+              <circle cx="20" cy="10.2" r="2.7" stroke="#FEF3C7" stroke-width="0.9"/>
+              <path d="M31.5 9.5L32.2 11.2L33.9 11.9L32.2 12.6L31.5 14.3L30.8 12.6L29.1 11.9L30.8 11.2L31.5 9.5Z" fill="#F59E0B"/>
+              <!-- Cute Piggy Bank Ears -->
+              <path d="M12.2 16.5L10.5 12.2C10.3 11.6 11 11.1 11.5 11.4L15.8 14" fill="#C4B5FD" stroke="#6D28D9" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M27.8 16.5L29.5 12.2C29.7 11.6 29 11.1 28.5 11.4L24.2 14" fill="#C4B5FD" stroke="#6D28D9" stroke-width="1.2" stroke-linejoin="round"/>
+              <!-- Cute Piggy Feet -->
+              <rect x="12.5" y="29" width="4" height="4.2" rx="1.6" fill="#A78BFA" stroke="#6D28D9" stroke-width="1.1"/>
+              <rect x="23.5" y="29" width="4" height="4.2" rx="1.6" fill="#A78BFA" stroke="#6D28D9" stroke-width="1.1"/>
+              <!-- Cute Piggy Body -->
+              <ellipse cx="20" cy="22.8" rx="11.2" ry="8.6" fill="#C4B5FD" stroke="#6D28D9" stroke-width="1.3"/>
+              <!-- Coin Slot -->
+              <rect x="17.2" y="15.8" width="5.6" height="1.7" rx="0.85" fill="#5B21B6"/>
+              <!-- Cute Kawaii Eyes & Snout -->
+              <circle cx="15.2" cy="21.5" r="1.45" fill="#3B0764"/>
+              <circle cx="24.8" cy="21.5" r="1.45" fill="#3B0764"/>
+              <circle cx="14.8" cy="21" r="0.5" fill="#FFFFFF"/>
+              <circle cx="24.4" cy="21" r="0.5" fill="#FFFFFF"/>
+              <ellipse cx="12.8" cy="24" rx="1.6" ry="0.95" fill="#F9A8D4"/>
+              <ellipse cx="27.2" cy="24" rx="1.6" ry="0.95" fill="#F9A8D4"/>
+              <ellipse cx="20" cy="24.4" rx="3.4" ry="2.3" fill="#FBCFE8" stroke="#9D174D" stroke-width="1"/>
+              <circle cx="18.8" cy="24.4" r="0.65" fill="#9D174D"/>
+              <circle cx="21.2" cy="24.4" r="0.65" fill="#9D174D"/>
+            </svg>
+          </span>
               <span class="lang-my">ငွေစာရင်းဌာနစိတ်</span>
               <span class="lang-sep">&bull;</span>
               <span class="title-en lang-en">Finance &amp; Accounts Section</span>
@@ -1694,14 +2111,21 @@
       updateClock();
       setInterval(updateClock, 1000);
 
-      // 2. Language Display Mode Switcher (Dual [Default] / Burmese / English)
+      // 2. Language Tab Switcher (Burmese [Default] / English)
       const htmlEl = document.documentElement;
       const langBtns = document.querySelectorAll('[data-set-lang]');
 
       function syncLangUI() {
-        const current = htmlEl.getAttribute('data-lang') || 'dual';
+        let current = htmlEl.getAttribute('data-lang');
+        if (current !== 'my' && current !== 'en') {
+          current = 'my';
+          htmlEl.setAttribute('data-lang', current);
+          try { localStorage.setItem('popa_portal_lang', current); } catch (_) {}
+        }
         langBtns.forEach(btn => {
-          btn.classList.toggle('is-active', btn.getAttribute('data-set-lang') === current);
+          const isActive = btn.getAttribute('data-set-lang') === current;
+          btn.classList.toggle('is-active', isActive);
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
         });
         htmlEl.setAttribute('lang', current === 'en' ? 'en' : 'my');
       }
@@ -1753,7 +2177,13 @@
         });
       });
 
-      // 5. Quick Keyboard Shortcuts (1, 2, 3, 4)
+      // 5. Quick Keyboard Shortcuts (1-4, Numpad 1-4, and Myanmar digits ၁-၄)
+      const keyNormalizeMap = {
+        '1': '1', '၁': '1', 'Digit1': '1', 'Numpad1': '1',
+        '2': '2', '၂': '2', 'Digit2': '2', 'Numpad2': '2',
+        '3': '3', '၃': '3', 'Digit3': '3', 'Numpad3': '3',
+        '4': '4', '၄': '4', 'Digit4': '4', 'Numpad4': '4'
+      };
       const shortcutMap = {
         '1': '01_Main.html',
         '2': '02_Admin.html',
@@ -1761,11 +2191,19 @@
         '4': '04_Finance.html'
       };
       document.addEventListener('keydown', (e) => {
-        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.ctrlKey || e.metaKey || e.altKey) return;
-        const target = shortcutMap[e.key];
+        const tag = e.target && e.target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const normalized = keyNormalizeMap[e.key] || keyNormalizeMap[e.code];
+        const target = normalized && shortcutMap[normalized];
         if (target) {
+          e.preventDefault();
+          const quickBtn = document.querySelector(`.quick-link[data-quick-key="${normalized}"]`);
+          if (quickBtn) quickBtn.classList.add('is-triggered');
           try { localStorage.setItem(recentKey, target); } catch (_) {}
-          window.location.href = target;
+          setTimeout(() => {
+            window.location.href = target;
+          }, 90);
         }
       });
     })();
