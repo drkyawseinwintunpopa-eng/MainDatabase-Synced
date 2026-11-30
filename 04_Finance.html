@@ -478,6 +478,84 @@
       color-scheme: dark;
     }
 
+    
+    /* =========================================================================
+     * EXECUTIVE MISSION CONTROL COCKPIT, CHIME & CONGRATULATIONS CELEBRATION
+     * ========================================================================= */
+    .exec-cockpit {
+      background: linear-gradient(135deg, #f8fcf9 0%, #ffffff 55%, #fffbeb 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    html.dark .exec-cockpit {
+      background: linear-gradient(135deg, #0f211c 0%, #132822 55%, #1d2217 100%) !important;
+      border-color: rgba(52, 211, 153, 0.24) !important;
+    }
+    .exec-spotlight {
+      background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(236,253,245,0.65) 100%);
+    }
+    html.dark .exec-spotlight {
+      background: linear-gradient(135deg, rgba(17, 36, 31, 0.92) 0%, rgba(6, 78, 59, 0.34) 100%) !important;
+    }
+    .exec-spotlight-overdue {
+      background: linear-gradient(135deg, rgba(255,255,255,0.94) 0%, rgba(255,241,242,0.88) 100%);
+    }
+    html.dark .exec-spotlight-overdue {
+      background: linear-gradient(135deg, rgba(35, 17, 25, 0.92) 0%, rgba(136, 19, 55, 0.32) 100%) !important;
+    }
+    .exec-spotlight-champion {
+      background: linear-gradient(135deg, rgba(236,253,245,0.95) 0%, rgba(254,243,199,0.85) 100%);
+    }
+    html.dark .exec-spotlight-champion {
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.48) 0%, rgba(120, 53, 15, 0.38) 100%) !important;
+    }
+
+    @keyframes bellChimeShake {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(18deg) scale(1.12); }
+      40% { transform: rotate(-16deg) scale(1.12); }
+      60% { transform: rotate(10deg) scale(1.06); }
+      80% { transform: rotate(-6deg); }
+    }
+    .chime-ringing {
+      display: inline-block;
+      animation: bellChimeShake 0.55s ease-in-out;
+    }
+
+    @keyframes trophyFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-7px) scale(1.05); }
+    }
+    .trophy-float {
+      animation: trophyFloat 2.4s ease-in-out infinite;
+    }
+
+    @keyframes congratsPop {
+      0% { opacity: 0; transform: scale(0.84) translateY(24px); }
+      65% { opacity: 1; transform: scale(1.02) translateY(-4px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .congrats-pop {
+      animation: congratsPop 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes goldShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .congrats-ribbon {
+      background: linear-gradient(90deg, #047857, #f59e0b, #10b981, #fbbf24, #059669);
+      background-size: 260% 100%;
+      animation: goldShimmer 4.5s ease infinite;
+    }
+
+    .celebration-backdrop {
+      background: radial-gradient(circle at 50% 35%, rgba(6, 78, 59, 0.82) 0%, rgba(2, 18, 15, 0.90) 75%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
     /* Clean A4 Executive Print Stylesheet */
     @media print {
       html.dark,
@@ -801,6 +879,14 @@
             <span>လုပ်ငန်းအသစ်</span>
           </button>
 
+          <!-- Sound Chime On/Off Button -->
+          <button type="button" id="soundToggleBtn" onclick="toggleSoundEnabled()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-950/35 backdrop-blur-sm hover:bg-slate-950/50 border border-white/25 text-white text-xs sm:text-sm font-semibold transition shadow-sm cursor-pointer"
+            title="ပြီးစီးမှု Chime အသံ ဖွင့်/ပိတ်ရန်" aria-label="အသံ ဖွင့်/ပိတ်ရန်">
+            <span id="soundToggleIcon" class="text-sm leading-none">🔊</span>
+            <span id="soundToggleLabel" class="hidden xl:inline">အသံဖွင့်</span>
+          </button>
+
           <!-- White / Dark Theme Switch Button -->
           <button type="button" id="themeToggleBtn" onclick="toggleTheme()"
             class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-950/35 backdrop-blur-sm hover:bg-slate-950/50 border border-white/25 text-white text-xs sm:text-sm font-semibold transition shadow-sm cursor-pointer"
@@ -1032,8 +1118,13 @@
 
       <!-- Collapsible Section Database Card -->
       <div id="dbHubBody" class="p-3.5 sm:p-4">
-        <div id="dbCardsGrid" class="grid grid-cols-1 max-w-lg gap-3.5">
-          <!-- Populated dynamically from DEFAULT_DATABASES state -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
+          <div id="dbCardsGrid" class="lg:col-span-5 xl:col-span-4 grid grid-cols-1 gap-3.5">
+            <!-- Populated dynamically from DEFAULT_DATABASES state -->
+          </div>
+          <div id="dbHubCompanion" class="lg:col-span-7 xl:col-span-8 min-w-0">
+            <!-- World-Class Executive Mission Control Cockpit -->
+          </div>
         </div>
       </div>
     </section>
@@ -2570,6 +2661,96 @@
     </div>
   </div>
 
+  <!-- ======================================================================= -->
+  <!-- FULL-SCREEN CONFETTI CANVAS & BIG CONGRATULATIONS MONTH BANNER          -->
+  <!-- ======================================================================= -->
+  <canvas id="confettiCanvas" class="hidden fixed inset-0 w-full h-full pointer-events-none z-[120] no-print"></canvas>
+
+  <div id="congratsModal" class="hidden fixed inset-0 z-[115] celebration-backdrop flex items-center justify-center p-3 sm:p-5 no-print" onclick="if(event.target===this) closeCongratsBanner()">
+    <div class="congrats-pop relative w-full max-w-2xl rounded-3xl bg-white shadow-[0_28px_80px_-12px_rgba(0,0,0,0.6)] border-2 border-amber-400/80 overflow-hidden">
+      <!-- Animated Emerald & Gold Top Shimmer Ribbon -->
+      <div class="congrats-ribbon h-2.5 w-full"></div>
+
+      <!-- Scenic Banner Hero Strip -->
+      <div class="forest-gradient px-5 sm:px-7 pt-6 pb-5 text-white text-center relative overflow-hidden">
+        <div class="pointer-events-none absolute -top-12 left-1/2 -translate-x-1/2 w-72 h-72 rounded-full bg-amber-400/20 blur-3xl"></div>
+
+        <button type="button" onclick="closeCongratsBanner()" aria-label="ပိတ်မည်"
+          class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white text-sm cursor-pointer transition">✕</button>
+
+        <!-- Floating Golden Trophy Crest -->
+        <div class="relative inline-flex items-center justify-center mb-3">
+          <div class="trophy-float w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-br from-amber-300 via-yellow-400 to-amber-600 p-1 shadow-[0_12px_32px_rgba(251,191,36,0.45)]">
+            <div class="w-full h-full rounded-[20px] bg-emerald-950/85 flex items-center justify-center text-4xl sm:text-5xl">
+              🏆
+            </div>
+          </div>
+          <span class="absolute -top-2 -left-3 text-xl sm:text-2xl animate-bounce">✨</span>
+          <span class="absolute -top-1 -right-3 text-xl sm:text-2xl animate-pulse">🎊</span>
+          <span class="absolute -bottom-1 -right-2 text-lg sm:text-xl">⭐</span>
+        </div>
+
+        <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/60 text-amber-200 text-[11px] sm:text-xs font-extrabold tracking-wide uppercase mb-2">
+          <span>🎉</span>
+          <span>BIG CONGRATULATIONS • 100% MONTHLY MISSION COMPLETE</span>
+          <span>🎉</span>
+        </div>
+
+        <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-white leading-snug header-text-shadow">
+          ဂုဏ်ယူပါတယ်! တစ်လတာ လုပ်ငန်းများအားလုံး<br class="hidden sm:inline" /> ၁၀၀% အပြည့်အဝ ပြီးစီးအောင်မြင်ပါပြီ!
+        </h2>
+        <p id="congratsSubtitle" class="text-xs sm:text-sm text-emerald-100/95 mt-2 font-medium">
+          တစ်လတာလုပ်ငန်းအားလုံး အောင်မြင်စွာ ဆောင်ရွက်ပြီးစီးပါပြီ
+        </p>
+      </div>
+
+      <!-- Celebration Summary Body -->
+      <div class="p-5 sm:p-6 space-y-4 bg-white text-center">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <div class="text-[11px] font-semibold text-emerald-700">ပြီးစီးသောလ</div>
+            <div id="congratsMonthName" class="text-sm sm:text-base font-extrabold text-emerald-950 mt-0.5">—</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200">
+            <div class="text-[11px] font-semibold text-amber-800">အောင်မြင်မှုနှုန်း</div>
+            <div id="congratsTaskCount" class="text-sm sm:text-base font-extrabold text-amber-900 mt-0.5">၁၀၀% (၀ / ၀ ခု)</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-sky-50 border border-sky-200">
+            <div class="text-[11px] font-semibold text-sky-700">တာဝန်ခံဌာနစိတ်</div>
+            <div id="congratsOfficeLabel" class="text-sm sm:text-base font-extrabold text-sky-950 mt-0.5">—</div>
+          </div>
+        </div>
+
+        <div class="px-4 py-3 rounded-2xl bg-gradient-to-r from-emerald-50/90 via-amber-50/70 to-emerald-50/90 border border-amber-200/80">
+          <p class="text-xs sm:text-sm font-bold text-emerald-950">
+            🌿 "Every Species Counts, Every Life Matters."
+          </p>
+          <p class="text-[11px] sm:text-xs text-slate-600 mt-0.5">
+            မျိုးစိတ်တိုင်းက အရေးပါသည်၊ သက်ရှိတိုင်းက တန်ဖိုးရှိသည်။ — ပုပ္ပားတောင်ဥယျာဉ်အတွက် ကြိုးပမ်းဆောင်ရွက်မှုကို ဂုဏ်ပြုအပ်ပါသည်။
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+          <button type="button" onclick="replayCongratsCelebration()"
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 text-xs sm:text-sm font-bold transition cursor-pointer">
+            <span>🎵</span>
+            <span>ဂုဏ်ပြုသီချင်း ပြန်ဖွင့်မည်</span>
+          </button>
+          <button type="button" id="congratsNextMonthBtn" onclick="goToNextMonthFromCongrats()"
+            class="hidden inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow-md transition cursor-pointer">
+            <span>➡️</span>
+            <span>နောက်လသို့ ဆက်သွားမည်</span>
+          </button>
+          <button type="button" onclick="closeCongratsBanner()"
+            class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+            <span>✓</span>
+            <span>ကျေးဇူးတင်ပါသည်</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- INTERACTIVE TOAST NOTIFICATION CONTAINER (Supports Quick Action Buttons) -->
   <div id="toastContainer" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[60] no-print max-w-[94vw]"></div>
 
@@ -3134,6 +3315,7 @@ function doPost(e) {
       dbHubCollapsed: false,
       theme: 'light',              // 'light' | 'dark'
       clock24h: false,             // false = 12H AM/PM, true = 24H
+      soundEnabled: true,          // Chime & Congratulations song enabled
       fontScale: 'normal',         // 'normal' | 'lg' | 'xl'
       density: 'comfortable',      // 'comfortable' | 'compact'
       syncIntervalSec: 15,         // 15 | 30 | 60 | 0
@@ -3288,6 +3470,9 @@ function doPost(e) {
           if (typeof u.clock24h === 'boolean') {
             uiState.clock24h = u.clock24h;
           }
+          if (typeof u.soundEnabled === 'boolean') {
+            uiState.soundEnabled = u.soundEnabled;
+          }
           if (typeof u.supervisorMode === 'boolean' && DEFAULT_SUPERVISOR_MODE) {
             uiState.supervisorMode = u.supervisorMode;
           }
@@ -3379,6 +3564,7 @@ function doPost(e) {
           dbHubCollapsed: uiState.dbHubCollapsed,
           theme: uiState.theme,
           clock24h: uiState.clock24h,
+          soundEnabled: uiState.soundEnabled !== false,
           supervisorMode: Boolean(uiState.supervisorMode),
           fontScale: uiState.fontScale,
           density: uiState.density,
@@ -5249,6 +5435,19 @@ function doPost(e) {
         showToast('👁️ Read-Only Mode ဖွင့်ထားသဖြင့် ပြင်ဆင်၍မရပါ', 'error');
         return;
       }
+      const touchedMonths = new Set();
+      const prevCompleteMap = {};
+      for (const tid of bulkSelectedIds) {
+        const tObj = allTasksCache.find(t => t.id === tid);
+        if (tObj) {
+          const mk = tObj.date.slice(0, 7);
+          if (!touchedMonths.has(mk)) {
+            touchedMonths.add(mk);
+            prevCompleteMap[mk] = getMonthCompletionStatus(mk).isComplete;
+          }
+        }
+      }
+
       const now = Date.now();
       let count = 0;
       for (const tid of bulkSelectedIds) {
@@ -5268,9 +5467,30 @@ function doPost(e) {
       updateBulkCountUI();
       renderKpisAndDeptProgress();
       renderActiveView();
+      updateNotificationBadge();
       scheduleCloudPush();
       logAudit('TASK', doneFlag ? 'အစုလိုက် ပြီးစီးမှတ်တမ်းတင်' : 'အစုလိုက် ပြီးစီးအမှတ်ဖြုတ်', `လုပ်ငန်း ${count} ခု`, 'success');
-      showToast(doneFlag ? `✓ လုပ်ငန်း ${toMM(count)} ခုကို ပြီးစီးကြောင်း မှတ်တမ်းတင်ပြီးပါပြီ` : `↺ လုပ်ငန်း ${toMM(count)} ခု ပြီးစီးအမှတ် ဖြုတ်လိုက်ပါပြီ`, 'success');
+
+      let newlyCompletedMonth = null;
+      if (doneFlag) {
+        for (const mk of touchedMonths) {
+          if (!prevCompleteMap[mk] && getMonthCompletionStatus(mk).isComplete) {
+            newlyCompletedMonth = mk;
+            break;
+          }
+        }
+      }
+
+      if (newlyCompletedMonth) {
+        triggerMonthCompleteCelebration(newlyCompletedMonth);
+        showToast(`🏆 ဂုဏ်ယူပါတယ်! ${formatMMMonth(newlyCompletedMonth)} လုပ်ငန်းများအားလုံး ၁၀၀% ပြီးစီးပါပြီ!`, 'success');
+      } else if (doneFlag) {
+        playTaskCompleteChime();
+        showToast(`✓ လုပ်ငန်း ${toMM(count)} ခုကို ပြီးစီးကြောင်း မှတ်တမ်းတင်ပြီးပါပြီ`, 'success');
+      } else {
+        playTaskUncheckSound();
+        showToast(`↺ လုပ်ငန်း ${toMM(count)} ခု ပြီးစီးအမှတ် ဖြုတ်လိုက်ပါပြီ`, 'success');
+      }
     }
 
     /** White / Dark Theme Engine */
@@ -6212,6 +6432,585 @@ function doPost(e) {
       }, true);
     }
 
+
+    /***************************************************************************
+     * 6B. STUDIO WEB AUDIO CHIME, BIG CONGRATULATIONS FANFARE & CONFETTI ENGINE
+     ***************************************************************************/
+    let popaAudioCtx = null;
+    let confettiAnimId = null;
+    let lastCongratsMonthKey = null;
+
+    function getAudioCtx() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!popaAudioCtx) {
+        popaAudioCtx = new AC();
+      }
+      if (popaAudioCtx.state === 'suspended') {
+        popaAudioCtx.resume().catch(() => {});
+      }
+      return popaAudioCtx;
+    }
+
+    function updateSoundToggleUI(animateRing = false) {
+      const on = uiState.soundEnabled !== false;
+      const hdrIcon = document.getElementById('soundToggleIcon');
+      const hdrLabel = document.getElementById('soundToggleLabel');
+      const hdrBtn = document.getElementById('soundToggleBtn');
+      if (hdrIcon) {
+        hdrIcon.textContent = on ? '🔊' : '🔇';
+        if (animateRing && on) {
+          hdrIcon.classList.remove('chime-ringing');
+          void hdrIcon.offsetWidth;
+          hdrIcon.classList.add('chime-ringing');
+        }
+      }
+      if (hdrLabel) hdrLabel.textContent = on ? 'အသံဖွင့်' : 'အသံပိတ်';
+      if (hdrBtn) {
+        hdrBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        hdrBtn.title = on ? 'Chime နှင့် ဂုဏ်ပြုသီချင်း ဖွင့်ထားသည် (ပိတ်ရန်နှိပ်ပါ)' : 'အသံပိတ်ထားသည် (ဖွင့်ရန်နှိပ်ပါ)';
+      }
+    }
+
+    function toggleSoundEnabled() {
+      uiState.soundEnabled = uiState.soundEnabled === false ? true : false;
+      saveLocalUiPrefs();
+      updateSoundToggleUI(true);
+      renderExecutiveCompanion();
+      if (uiState.soundEnabled) {
+        playTaskCompleteChime(true);
+        showToast('🔊 ပြီးစီးမှု Chime နှင့် ဂုဏ်ပြုသီချင်း အသံဖွင့်လိုက်ပါပြီ', 'success');
+      } else {
+        showToast('🔇 အသံစနစ် ခေတ္တပိတ်ထားလိုက်ပါပြီ', 'info');
+      }
+    }
+
+    /** Warm, crystalline ascending bell chime on task completion */
+    function playTaskCompleteChime(force = false) {
+      if (!force && uiState.soundEnabled === false) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime + 0.01;
+        const notes = [659.25, 830.61, 987.77, 1318.51]; // E5, G#5, B5, E6 (Bright E-Major chime)
+
+        notes.forEach((freq, idx) => {
+          const start = now + idx * 0.062;
+          const dur = idx === notes.length - 1 ? 0.62 : 0.34;
+
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.linearRampToValueAtTime(idx === notes.length - 1 ? 0.16 : 0.12, start + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + dur + 0.03);
+
+          const harm = ctx.createOscillator();
+          const hGain = ctx.createGain();
+          harm.type = 'triangle';
+          harm.frequency.setValueAtTime(freq * 2, start);
+          hGain.gain.setValueAtTime(0.0001, start);
+          hGain.gain.linearRampToValueAtTime(0.028, start + 0.01);
+          hGain.gain.exponentialRampToValueAtTime(0.0001, start + dur * 0.72);
+          harm.connect(hGain);
+          hGain.connect(ctx.destination);
+          harm.start(start);
+          harm.stop(start + dur);
+        });
+
+        updateSoundToggleUI(true);
+      } catch (_) {}
+    }
+
+    /** Soft subtle descending tap when unchecking a task */
+    function playTaskUncheckSound() {
+      if (uiState.soundEnabled === false) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime + 0.005;
+        [523.25, 392.0].forEach((freq, idx) => {
+          const start = now + idx * 0.055;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.linearRampToValueAtTime(0.055, start + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.14);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.16);
+        });
+      } catch (_) {}
+    }
+
+    /** Grand Multi-Voice "Big Congratulations!" Fanfare Song (~4.6 seconds) */
+    function playMonthCongratsSong(force = false) {
+      if (!force && uiState.soundEnabled === false) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const t0 = ctx.currentTime + 0.03;
+
+        const master = ctx.createGain();
+        master.gain.setValueAtTime(0.85, t0);
+        master.connect(ctx.destination);
+
+        function playTone(freq, startOffset, dur, type = 'triangle', peak = 0.14, vibrato = false) {
+          const st = t0 + startOffset;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, st);
+
+          if (vibrato) {
+            const lfo = ctx.createOscillator();
+            const lfoG = ctx.createGain();
+            lfo.frequency.setValueAtTime(5.4, st);
+            lfoG.gain.setValueAtTime(3.2, st);
+            lfo.connect(lfoG);
+            lfoG.connect(osc.frequency);
+            lfo.start(st);
+            lfo.stop(st + dur + 0.05);
+          }
+
+          g.gain.setValueAtTime(0.0001, st);
+          g.gain.linearRampToValueAtTime(peak, st + 0.022);
+          g.gain.setValueAtTime(peak * 0.82, st + Math.max(0.04, dur * 0.45));
+          g.gain.exponentialRampToValueAtTime(0.0001, st + dur);
+          osc.connect(g);
+          g.connect(master);
+          osc.start(st);
+          osc.stop(st + dur + 0.05);
+        }
+
+        const melody = [
+          [523.25, 0.00, 0.16, 0.15],
+          [659.25, 0.15, 0.16, 0.15],
+          [783.99, 0.30, 0.18, 0.16],
+          [1046.50, 0.48, 0.46, 0.19],
+          [783.99, 1.00, 0.15, 0.14],
+          [880.00, 1.15, 0.15, 0.15],
+          [987.77, 1.30, 0.16, 0.16],
+          [1046.50, 1.46, 0.24, 0.17],
+          [1174.66, 1.72, 0.24, 0.17],
+          [1318.51, 1.98, 0.46, 0.19],
+          [1046.50, 2.52, 0.16, 0.16],
+          [1174.66, 2.68, 0.16, 0.16],
+          [1318.51, 2.84, 0.18, 0.17],
+          [1567.98, 3.04, 0.26, 0.19],
+          [2093.00, 3.32, 1.25, 0.18]
+        ];
+        melody.forEach(([f, st, dur, pk]) => {
+          playTone(f, st, dur, 'triangle', pk, dur >= 0.45);
+          playTone(f, st, dur * 0.9, 'sine', pk * 0.55, false);
+        });
+
+        const chords = [
+          { at: 0.00, dur: 0.95, freqs: [261.63, 329.63, 392.00] },
+          { at: 1.00, dur: 0.92, freqs: [293.66, 392.00, 493.88] },
+          { at: 1.96, dur: 0.54, freqs: [261.63, 349.23, 440.00] },
+          { at: 2.52, dur: 0.78, freqs: [246.94, 392.00, 493.88, 587.33] },
+          { at: 3.30, dur: 1.45, freqs: [261.63, 329.63, 392.00, 523.25, 587.33] }
+        ];
+        chords.forEach(ch => {
+          ch.freqs.forEach(f => playTone(f, ch.at, ch.dur, 'sine', 0.055, false));
+        });
+
+        const sparkles = [1046.50, 1318.51, 1567.98, 1975.53, 2093.00, 2637.02];
+        sparkles.forEach((f, i) => {
+          playTone(f, 3.38 + i * 0.09, 0.75, 'sine', 0.055, false);
+        });
+      } catch (_) {}
+    }
+
+    /** Full-Screen High-DPI Confetti & Golden Ribbon Shower */
+    function startConfettiCelebration() {
+      stopConfettiCelebration();
+      const canvas = document.getElementById('confettiCanvas');
+      if (!canvas) return;
+      canvas.classList.remove('hidden');
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const colors = ['#10b981', '#fbbf24', '#f59e0b', '#34d399', '#38bdf8', '#fb7185', '#a78bfa', '#fde047'];
+      const W = window.innerWidth;
+      const H = window.innerHeight;
+      const particles = [];
+
+      for (let i = 0; i < 165; i++) {
+        const fromSide = i < 90;
+        const leftCannon = i % 2 === 0;
+        particles.push({
+          x: fromSide ? (leftCannon ? -10 : W + 10) : Math.random() * W,
+          y: fromSide ? H * (0.25 + Math.random() * 0.35) : -20 - Math.random() * H * 0.35,
+          vx: fromSide ? (leftCannon ? 5 + Math.random() * 9 : -(5 + Math.random() * 9)) : (Math.random() - 0.5) * 4,
+          vy: fromSide ? -(6 + Math.random() * 10) : 2.5 + Math.random() * 4.5,
+          size: 6 + Math.random() * 7,
+          color: colors[i % colors.length],
+          shape: i % 5 === 0 ? 'circle' : 'rect',
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.24,
+          tilt: Math.random() * Math.PI,
+          vTilt: 0.08 + Math.random() * 0.12
+        });
+      }
+
+      const startTs = performance.now();
+      const maxDuration = 5600;
+
+      function frame(now) {
+        const elapsed = now - startTs;
+        ctx.clearRect(0, 0, W, H);
+        const alpha = elapsed > 4200 ? Math.max(0, 1 - (elapsed - 4200) / 1400) : 1;
+        ctx.globalAlpha = alpha;
+
+        let alive = 0;
+        for (const p of particles) {
+          p.vy += 0.19;
+          p.vx *= 0.992;
+          p.x += p.vx + Math.sin(p.tilt) * 0.85;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          p.tilt += p.vTilt;
+
+          if (p.y < H + 40) alive++;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          if (p.shape === 'circle') {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.48, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            const hScale = Math.max(0.25, Math.abs(Math.cos(p.tilt)));
+            ctx.fillRect(-p.size / 2, -(p.size * hScale) / 2, p.size, p.size * 0.62 * hScale);
+          }
+          ctx.restore();
+        }
+        ctx.globalAlpha = 1;
+
+        if (elapsed < maxDuration && alive > 0) {
+          confettiAnimId = requestAnimationFrame(frame);
+        } else {
+          stopConfettiCelebration();
+        }
+      }
+      confettiAnimId = requestAnimationFrame(frame);
+    }
+
+    function stopConfettiCelebration() {
+      if (confettiAnimId) {
+        cancelAnimationFrame(confettiAnimId);
+        confettiAnimId = null;
+      }
+      const canvas = document.getElementById('confettiCanvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+        canvas.classList.add('hidden');
+      }
+    }
+
+    function getMonthCompletionStatus(monthKey) {
+      if (!monthKey || !/^\d{4}-\d{2}$/.test(monthKey)) {
+        return { total: 0, done: 0, isComplete: false };
+      }
+      const mTasks = allTasksCache.filter(t => t.date.startsWith(monthKey));
+      const total = mTasks.length;
+      const done = mTasks.filter(t => getTaskState(t.id).done).length;
+      return { total, done, isComplete: total > 0 && done === total };
+    }
+
+    function triggerMonthCompleteCelebration(monthKey, forceAudio = false) {
+      const mKey = (monthKey && /^\d{4}-\d{2}$/.test(monthKey))
+        ? monthKey
+        : (MONTH_KEYS.includes(uiState.selectedMonth) ? uiState.selectedMonth : MONTH_KEYS[0]);
+      lastCongratsMonthKey = mKey;
+
+      const stats = getMonthCompletionStatus(mKey);
+      const op = getOfficeProfile();
+      const mName = formatMMMonth(mKey);
+
+      const mEl = document.getElementById('congratsMonthName');
+      const cntEl = document.getElementById('congratsTaskCount');
+      const offEl = document.getElementById('congratsOfficeLabel');
+      const subEl = document.getElementById('congratsSubtitle');
+      const nextBtn = document.getElementById('congratsNextMonthBtn');
+
+      if (mEl) mEl.textContent = mName;
+      if (cntEl) cntEl.textContent = `၁၀၀% (${toMM(stats.done)} / ${toMM(stats.total)} ခု)`;
+      if (offEl) offEl.textContent = op.officeName || 'ပုပ္ပားတောင်ဥယျာဉ်';
+      if (subEl) subEl.textContent = `${op.officeName} • ${mName} အတွက် လုပ်ငန်း ${toMM(stats.total)} ခုလုံး အောင်မြင်စွာ ပြီးစီးပါပြီ`;
+
+      if (nextBtn) {
+        const mIdx = MONTH_KEYS.indexOf(mKey);
+        const hasNext = mIdx >= 0 && mIdx < MONTH_KEYS.length - 1;
+        nextBtn.classList.toggle('hidden', !hasNext);
+      }
+
+      document.getElementById('congratsModal').classList.remove('hidden');
+      startConfettiCelebration();
+      playMonthCongratsSong(forceAudio);
+    }
+
+    function replayCongratsCelebration() {
+      startConfettiCelebration();
+      playMonthCongratsSong(true);
+    }
+
+    function closeCongratsBanner() {
+      const modal = document.getElementById('congratsModal');
+      if (modal) modal.classList.add('hidden');
+      stopConfettiCelebration();
+    }
+
+    function goToNextMonthFromCongrats() {
+      const mIdx = MONTH_KEYS.indexOf(lastCongratsMonthKey || uiState.selectedMonth);
+      closeCongratsBanner();
+      if (mIdx >= 0 && mIdx < MONTH_KEYS.length - 1) {
+        onMonthChange(MONTH_KEYS[mIdx + 1]);
+        showToast(`📅 ${formatMMMonth(MONTH_KEYS[mIdx + 1])} သို့ ကူးပြောင်းပြီးပါပြီ`, 'info');
+      }
+    }
+
+    function diffDaysISO(fromISO, toISO) {
+      const a = parseISO(fromISO), b = parseISO(toISO);
+      const tA = Date.UTC(a.y, a.m - 1, a.d);
+      const tB = Date.UTC(b.y, b.m - 1, b.d);
+      return Math.round((tB - tA) / 86400000);
+    }
+
+    /** World-Class Executive Mission Control Cockpit (Fills White Space in Section Hub) */
+    function renderExecutiveCompanion() {
+      const host = document.getElementById('dbHubCompanion');
+      if (!host) return;
+
+      const scoped = getScopedTasks();
+      const todayISO = getTodayISO();
+      const plus7ISO = addDaysISO(todayISO, 7);
+
+      const total = scoped.length;
+      const done = scoped.filter(t => getTaskState(t.id).done).length;
+      const pendingList = scoped.filter(t => !getTaskState(t.id).done);
+      const pending = pendingList.length;
+      const overdueCount = pendingList.filter(t => t.date < todayISO).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      const isComplete100 = total > 0 && pending === 0;
+
+      const nextTask = pendingList.length > 0 ? pendingList[0] : null;
+      const urgent7Count = allTasksCache.filter(t => !getTaskState(t.id).done && t.date <= plus7ISO).length;
+      const refLoggedCount = scoped.filter(t => {
+        const st = getTaskState(t.id);
+        return Boolean(st.letterNo || st.note);
+      }).length;
+
+      const circ = 213.63;
+      const dashOff = circ - (circ * pct) / 100;
+      const ringColor = isComplete100 ? '#f59e0b' : (pct >= 70 ? '#059669' : '#0d9488');
+
+      const scopeLabel = formatMMMonth(uiState.selectedMonth);
+      const soundOn = uiState.soundEnabled !== false;
+
+      let statusHeadline = '🌱 လုပ်ငန်းများ စတင်ဆောင်ရွက်ရန် အသင့်ရှိသည်';
+      let statusBadgeCls = 'bg-emerald-50 text-emerald-800 border-emerald-200';
+      if (isComplete100) {
+        statusHeadline = '🏆 ၁၀၀% ပြီးစီးအောင်မြင်ပြီး!';
+        statusBadgeCls = 'bg-amber-100 text-amber-900 border-amber-300';
+      } else if (overdueCount > 0) {
+        statusHeadline = `⚡ ရက်လွန် ${toMM(overdueCount)} ခု ဦးစားပေးစစ်ဆေးရန်`;
+        statusBadgeCls = 'bg-rose-50 text-rose-700 border-rose-200';
+      } else if (pending <= 2 && total > 0) {
+        statusHeadline = `🔥 ပြီးဆုံးရန် ${toMM(pending)} ခုသာ ကျန်တော့သည်!`;
+        statusBadgeCls = 'bg-amber-50 text-amber-800 border-amber-200';
+      } else if (pct > 0) {
+        statusHeadline = `🎯 တိုးတက်မှုကောင်းမွန် (${toMM(pct)}% ပြီးစီး)`;
+      }
+
+      let spotlightHTML = '';
+      if (nextTask) {
+        const delta = diffDaysISO(todayISO, nextTask.date);
+        const isOver = delta < 0;
+        const isToday = delta === 0;
+        const countdownBadge = isOver
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-600 text-white">⚠️ ${toMM(Math.abs(delta))} ရက်လွန်</span>`
+          : isToday
+            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500 text-slate-950">📌 ယနေ့ နောက်ဆုံးရက်</span>`
+            : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">⏳ ${toMM(delta)} ရက်အလို</span>`;
+
+        spotlightHTML = `
+          <div class="${isOver ? 'exec-spotlight-overdue border-rose-200' : 'exec-spotlight border-emerald-200/80'} rounded-2xl border p-3 shadow-2xs space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <div class="flex items-center gap-1.5 text-[11px] font-bold ${isOver ? 'text-rose-700' : 'text-emerald-900'}">
+                <span>🎯</span>
+                <span>အနီးဆုံး ဆောင်ရွက်ရမည့်လုပ်ငန်း</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${countdownBadge}
+                <span class="text-[11px] font-semibold text-slate-500">${formatMMShortDate(nextTask.date)}</span>
+              </div>
+            </div>
+
+            <div class="text-xs sm:text-[13px] font-bold text-slate-800 leading-snug line-clamp-2" title="${escHTML(nextTask.title)}">
+              ${escHTML(nextTask.title)}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+              <span class="text-[11px] text-slate-500 truncate max-w-[60%]" title="${escHTML(nextTask.recipient)}">
+                🏛️ ${escHTML(nextTask.recipient)}
+              </span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="toggleTaskComplete('${nextTask.id}')"
+                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold shadow-xs transition cursor-pointer"
+                  title="ပြီးစီးကြောင်း အမှတ်ခြစ်ရန်">
+                  <span>✓</span>
+                  <span>ပြီးစီးမှတ်</span>
+                </button>
+                <button type="button" onclick="jumpToTaskDate('${nextTask.date}')"
+                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-semibold transition cursor-pointer"
+                  title="လုပ်ငန်းနေ့စွဲသို့ သွားကြည့်ရန်">
+                  <span>📍</span>
+                  <span>သွားကြည့်</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (isComplete100) {
+        const mKey = MONTH_KEYS.includes(uiState.selectedMonth) ? uiState.selectedMonth : null;
+        spotlightHTML = `
+          <div class="exec-spotlight-champion rounded-2xl border border-amber-300 p-3 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-white flex items-center justify-center text-xl shadow-sm shrink-0">🏆</div>
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-extrabold text-emerald-950 truncate">ဂုဏ်ယူပါတယ်! ${scopeLabel} ၁၀၀% ပြီးစီးပါပြီ</div>
+                <div class="text-[11px] text-amber-900/90">လုပ်ငန်း ${toMM(total)} ခုလုံး အောင်မြင်စွာ မှတ်တမ်းတင်ပြီး</div>
+              </div>
+            </div>
+            <button type="button" onclick="triggerMonthCompleteCelebration('${mKey || ''}', true)"
+              class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold shadow-xs transition cursor-pointer shrink-0">
+              <span>🎉</span>
+              <span>ဂုဏ်ပြု Banner ဖွင့်</span>
+            </button>
+          </div>
+        `;
+      } else {
+        spotlightHTML = `
+          <div class="exec-spotlight rounded-2xl border border-slate-200 p-3 text-center text-xs text-slate-500">
+            ဤကာလအတွင်း လုပ်ငန်းစာရင်း မရှိသေးပါ — လုပ်ငန်းအသစ် ထည့်သွင်းနိုင်ပါသည်။
+          </div>
+        `;
+      }
+
+      host.innerHTML = `
+        <article class="exec-cockpit h-full rounded-2xl border border-emerald-200/80 shadow-xs flex flex-col justify-between">
+          <div class="h-1.5 w-full bg-gradient-to-r from-emerald-600 via-amber-400 to-teal-500"></div>
+
+          <svg class="pointer-events-none select-none absolute -right-6 -bottom-6 w-44 h-44 opacity-[0.06] text-emerald-900" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+            <path d="M60 12L10 104h100L60 12z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M36 104l24-44 24 44" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
+            <circle cx="94" cy="28" r="10" fill="currentColor"/>
+          </svg>
+
+          <div class="relative z-10 p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="relative w-[76px] h-[76px] shrink-0">
+                  <svg class="w-full h-full -rotate-90 drop-shadow-2xs" viewBox="0 0 80 80" aria-hidden="true">
+                    <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="7"/>
+                    <circle cx="40" cy="40" r="34" fill="none" stroke="${ringColor}" stroke-width="7" stroke-linecap="round"
+                      stroke-dasharray="${circ}" stroke-dashoffset="${dashOff.toFixed(2)}"
+                      style="transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.35s ease;"/>
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center leading-none">
+                    <span class="text-sm sm:text-base font-extrabold text-slate-900">${toMM(pct)}%</span>
+                    <span class="text-[9px] font-bold text-slate-500 mt-0.5">${isComplete100 ? 'ပြီးပြီ!' : 'ပြီးစီး'}</span>
+                  </div>
+                </div>
+
+                <div class="min-w-0 space-y-1">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold border ${statusBadgeCls}">
+                      ${statusHeadline}
+                    </span>
+                  </div>
+                  <div class="text-xs sm:text-sm font-bold text-slate-800 truncate">
+                    📊 ${scopeLabel} — စီမံခန့်ခွဲမှု ခြုံငုံချက်
+                  </div>
+                  <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] text-slate-600">
+                    <span>ပြီးစီး <strong class="text-emerald-700">${toMM(done)}</strong>/${toMM(total)}</span>
+                    <span class="opacity-40">•</span>
+                    <span>ကျန်ရှိ <strong class="text-amber-700">${toMM(pending)}</strong></span>
+                    ${overdueCount > 0 ? `<span class="opacity-40">•</span><span class="text-rose-600 font-bold">ရက်လွန် ${toMM(overdueCount)}</span>` : ''}
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-end sm:items-center gap-1.5 shrink-0">
+                <button type="button" onclick="toggleSoundEnabled()"
+                  class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-bold border transition cursor-pointer ${
+                    soundOn
+                      ? 'bg-emerald-50 hover:bg-emerald-100 border-emerald-200 text-emerald-800'
+                      : 'bg-slate-100 hover:bg-slate-200 border-slate-200 text-slate-500'
+                  }"
+                  title="ပြီးစီးမှု Chime အသံ ဖွင့်/ပိတ်">
+                  <span>${soundOn ? '🔊' : '🔇'}</span>
+                  <span class="hidden sm:inline">${soundOn ? 'Chime' : 'Mute'}</span>
+                </button>
+                <button type="button" onclick="openAnalyticsModal()"
+                  class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-white hover:bg-amber-50 border border-slate-200 hover:border-amber-300 text-slate-700 transition cursor-pointer"
+                  title="လစဉ်စွမ်းဆောင်ရည် ဂရပ်ဖ်ကြည့်ရန်">
+                  <span>📈</span>
+                  <span class="hidden sm:inline">ဂရပ်ဖ်</span>
+                </button>
+              </div>
+            </div>
+
+            ${spotlightHTML}
+
+            <div class="space-y-2">
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="openNotifModal()"
+                  class="px-2.5 py-2 rounded-xl bg-white/85 hover:bg-rose-50 border border-slate-200/90 hover:border-rose-200 text-left transition cursor-pointer">
+                  <div class="text-[10px] font-semibold text-slate-500 truncate">🔔 ၇ ရက်အတွင်း</div>
+                  <div class="text-xs sm:text-sm font-extrabold ${urgent7Count > 0 ? 'text-rose-600' : 'text-emerald-700'} mt-0.5">${toMM(urgent7Count)} ခု</div>
+                </button>
+                <button type="button" onclick="uiState.categoryFilter='WITH_NOTE'; uiState.advFilterOpen=true; document.getElementById('advFilterBar').classList.remove('hidden'); document.getElementById('filterCategorySelect').value='WITH_NOTE'; renderControls(); renderActiveView();"
+                  class="px-2.5 py-2 rounded-xl bg-white/85 hover:bg-amber-50 border border-slate-200/90 hover:border-amber-200 text-left transition cursor-pointer">
+                  <div class="text-[10px] font-semibold text-slate-500 truncate">📝 စာအမှတ်ပါ</div>
+                  <div class="text-xs sm:text-sm font-extrabold text-amber-800 mt-0.5">${toMM(refLoggedCount)} ခု</div>
+                </button>
+                <button type="button" onclick="openAddTaskModal()"
+                  class="px-2.5 py-2 rounded-xl bg-emerald-50/80 hover:bg-emerald-100 border border-emerald-200 text-left transition cursor-pointer">
+                  <div class="text-[10px] font-semibold text-emerald-700 truncate">➕ အမြန်ထည့်</div>
+                  <div class="text-xs sm:text-sm font-extrabold text-emerald-900 mt-0.5">လုပ်ငန်းသစ်</div>
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-1 border-t border-emerald-900/10 text-[10px] sm:text-[11px] text-slate-500">
+                <span class="truncate">🌿 <strong>Every Species Counts, Every Life Matters</strong> — မျိုးစိတ်တိုင်းက အရေးပါသည်</span>
+                <span class="shrink-0 font-semibold text-emerald-700">ပုပ္ပားတောင်ဥယျာဉ်</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+
     /***************************************************************************
      * 7. PART 2 LOGIC: DETERMINISTIC SCHEDULE GENERATOR (2026-11-25 – 2031-03-31)
      ***************************************************************************/
@@ -6459,6 +7258,8 @@ function doPost(e) {
       document.getElementById('kpiOverdue').textContent = toMM(overdue);
       document.getElementById('kpiPercent').textContent = `${toMM(pct)}%`;
       document.getElementById('kpiProgressBar').style.width = `${pct}%`;
+      renderExecutiveCompanion();
+      updateSoundToggleUI(false);
 
       // Dynamic Fiscal Year & Live Date Label in Header
       const scopeText = formatMMMonth(uiState.selectedMonth);
@@ -6993,6 +7794,10 @@ function doPost(e) {
         showToast('👁️ Read-Only Safe Mode ဖွင့်ထားသဖြင့် အမှတ်ခြစ်၍မရပါ', 'error');
         return;
       }
+      const tObj = allTasksCache.find(t => t.id === taskId);
+      const monthKey = tObj ? tObj.date.slice(0, 7) : null;
+      const wasMonthComplete = monthKey ? getMonthCompletionStatus(monthKey).isComplete : false;
+
       const prev = getTaskState(taskId);
       const nextDone = !prev.done;
       const now = Date.now();
@@ -7009,9 +7814,19 @@ function doPost(e) {
       renderActiveView();
       updateNotificationBadge();
       scheduleCloudPush();
-      const tObj = allTasksCache.find(t => t.id === taskId);
       logAudit('TASK', nextDone ? 'ပြီးစီးကြောင်း အမှတ်ခြစ်' : 'ပြီးစီးအမှတ်ဖြုတ်', tObj ? tObj.title : taskId, nextDone ? 'success' : 'info');
-      showToast(nextDone ? '✓ ပြီးစီးကြောင်း မှတ်တမ်းတင်ပြီးပါပြီ' : 'ပြီးစီးမှုအမှတ် ဖြုတ်လိုက်ပါပြီ', nextDone ? 'success' : 'info');
+
+      const nowMonthComplete = monthKey ? getMonthCompletionStatus(monthKey).isComplete : false;
+      if (nextDone && !wasMonthComplete && nowMonthComplete) {
+        triggerMonthCompleteCelebration(monthKey);
+        showToast(`🏆 ဂုဏ်ယူပါတယ်! ${formatMMMonth(monthKey)} လုပ်ငန်းများအားလုံး ၁၀၀% ပြီးစီးပါပြီ!`, 'success');
+      } else if (nextDone) {
+        playTaskCompleteChime();
+        showToast('✓ ပြီးစီးကြောင်း မှတ်တမ်းတင်ပြီးပါပြီ', 'success');
+      } else {
+        playTaskUncheckSound();
+        showToast('ပြီးစီးမှုအမှတ် ဖြုတ်လိုက်ပါပြီ', 'info');
+      }
     }
 
     function toggleWeekendShift() {
@@ -8243,6 +9058,7 @@ function doPost(e) {
         closeNotifModal();
         closeAuditModal();
         closeSysSettingsModal();
+        closeCongratsBanner();
         return;
       }
       if (isAppLocked) return;
